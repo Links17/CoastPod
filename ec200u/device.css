@@ -1,0 +1,112 @@
+#device {
+  position: fixed;
+  left: var(--pad);
+  top: calc(var(--margin) + 59px);
+  z-index: 4;
+  height: 36px;
+  gap: 8px;
+  padding: 0 14px;
+  font-weight: 550;
+  font-size: 13px;
+}
+#lamp {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 50%;
+  background: #8e9eaf;
+}
+#device.connected #lamp {
+  background: #28ad74;
+  box-shadow: 0 0 0 3px #28ad7418;
+}
+#board {
+  padding: 0 22px 23px;
+  max-height: 90svh;
+  overflow: auto;
+}
+#board .heading {
+  padding: 20px 0 10px;
+}
+#board p,
+#board small,
+#boardInfo {
+  display: block;
+  line-height: 1.65;
+  color: #5d7087;
+  font-size: 14px;
+}
+#board p {
+  margin: 0 0 12px;
+}
+#boardInfo {
+  color: #1457b9;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#boardInfo:empty {
+  display: none;
+}
+.method,
+#unplug {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  padding: 15px 17px;
+  background: #edf2fa;
+  text-align: left;
+  margin-top: 10px;
+}
+.method:hover {
+  background: #e1ebfc;
+}
+.method strong {
+  color: #185ab8;
+  font-size: 16px;
+}
+.method small {
+  margin-top: 6px;
+}
+#unplug {
+  color: white;
+  background: #2b60c9;
+  text-align: center;
+}
+#board button:disabled {
+  opacity: 0.55;
+}
+#seek:disabled {
+  cursor: default;
+}
+@media (max-width: 850px) {
+  #device {
+    position: absolute;
+    top: auto;
+    bottom: calc(var(--margin) + 45px);
+    left: var(--pad);
+  }
+}
+@media (max-width: 660px) {
+  #device {
+    position: absolute;
+    top: calc(var(--margin) + 43px);
+    bottom: auto;
+    height: 29px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  :root {
+    --size: min(426px, calc((100svh - 193px) * 0.61111), 91vw);
+  }
+  main {
+    padding: 116px 0 77px;
+  }
+  #conn {
+    display: block;
+  }
+}
+@media (max-height: 655px) and (max-width: 660px) {
+  :root {
+    --size: min(91vw, 297px);
+  }
+}

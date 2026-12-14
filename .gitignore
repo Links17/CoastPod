@@ -1,0 +1,13 @@
+.DS_Store
+.codegraph/
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.env
+.env.*
+/CoastPod.html
+/ec200u/CoastPod-EC200U.html
+/ec200u/EC200U-kit.zip
+/ec200u/nucleo/*.elf
+/release/

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d7e3ea">
+  <title>CoastPod · 随身听</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="style.css" rel="stylesheet">
+  <script src="vendor/jsmediatags.min.js" defer></script>
+  <script src="assets/lyrics.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="media.js" defer></script>
+  <script src="apps.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wordmark"><img src="assets/mark.svg" alt="" width="36" height="36">CoastPod</div>
+  <nav>
+    <button id="library" class="glass"><i data-icon="list"></i>音乐库</button>
+    <button id="add" class="glass"><i data-icon="plus"></i>导入<span>音乐</span></button>
+  </nav>
+</header>
+<main>
+ <div class="stage">
+  <svg class="lead" aria-hidden="true" viewBox="0 0 440 720" fill="none">
+    <defs>
+      <path id="cord" d="M348 15 L348 -35 C348 -119 612 -97 672 44 S550 302 513 173 C472 24 866 28 1180 202"/>
+      <linearGradient id="plug"><stop stop-color="#a2a9ae"/><stop offset=".09" stop-color="#e9edf1"/><stop offset=".24" stop-color="#ffffff"/><stop offset=".5" stop-color="#f2f3f5"/><stop offset=".87" stop-color="#c3c7cf"/><stop offset="1" stop-color="#969ea6"/></linearGradient>
+    </defs>
+    <g stroke-linecap="round">
+     <use href="#cord" stroke="#2b4559" stroke-width="13" opacity=".22" transform="translate(4 11)" style="filter:blur(5px)"/>
+     <use href="#cord" stroke="#9ca7b2" stroke-width="11"/>
+     <use href="#cord" stroke="#c6cdd2" stroke-width="10" transform="translate(-.25 -.6)"/>
+     <use href="#cord" stroke="#f3f5f6" stroke-width="8.6" transform="translate(-.75 -1.1)"/>
+     <use href="#cord" stroke="white" stroke-width="3.6" transform="translate(-1.4 -2.4)"/>
+    </g>
+    <g fill="url(#plug)">
+      <rect x="339.5" y="-40" width="17" height="42" rx="3"/>
+      <rect x="336.5" y="-27" width="23" height="35" rx="3"/>
+      <rect x="335.5" y="-6" width="25" height="10" rx="1.8"/>
+      <path d="M338 -26.5 h20" stroke="#b9bec1"/>
+    </g>
+  </svg>
+  <div class="hold" aria-hidden="true"></div>
+  <section id="player" class="silver" aria-label="随身听">
+   <div class="bezel">
+    <section class="screen">
+      <img id="haze" alt="">
+      <div class="lcd">
+        <div class="status">
+          <div class="statusLeft"><div id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><span id="viewName">正在播放</span></div>
+          <div class="statusRight"><span id="count"></span><span class="battery" aria-hidden="true"></span></div>
+        </div>
+        <section id="now">
+         <button id="art" aria-label="放大封面" title="放大封面"><img id="cover" alt=""></button>
+         <div class="details">
+          <div class="songTitle" id="songName"></div>
+          <div class="byline" id="artist"></div>
+          <div class="buttons">
+           <button id="like" title="喜欢" aria-label="喜欢"><i data-icon="heart"></i></button>
+           <button id="mode" aria-label="列表循环"><i data-icon="repeat"></i></button>
+           <button id="words" title="完整歌词" aria-label="完整歌词"><i data-icon="lyrics"></i></button>
+          </div>
+         </div>
+        </section>
+        <button id="line" aria-label="查看完整歌词"></button>
+        <div id="lyrics" hidden></div>
+        <section id="timeline">
+          <input type="range" id="seek" min="0" step=".01" value="0" aria-label="播放进度">
+          <div class="times"><span id="elapsed">0:00</span><span id="total"></span></div>
+        </section>
+        <section id="menu" hidden></section>
+        <section id="tools" hidden></section>
+        <div id="volume" hidden><i data-icon="volume"></i><input type="range" min="0" max="1" step=".01" id="vol" aria-label="音量"><span></span></div>
+      </div>
+    </section>
+   </div>
+   <section id="wheel" aria-label="点击轮，沿圆周拖动可调节音量或选择菜单">
+    <button id="back" aria-label="菜单或返回">MENU</button>
+    <button id="prev" title="上一首" aria-label="上一首"><i data-icon="prev"></i></button>
+    <button id="next" title="下一首" aria-label="下一首"><i data-icon="next"></i></button>
+    <button id="toggle" title="播放或暂停" aria-label="播放"><i data-icon="playpause"></i></button>
+    <button id="center" title="切换歌词 / 确认" aria-label="切换歌词或确认"></button>
+   </section>
+  </section>
+ </div>
+</main>
+<footer>
+  <div class="finishes" role="group" aria-label="机身颜色">
+    <button class="silver" title="银白" aria-label="银白" aria-pressed="true"></button>
+    <button class="graphite" title="石墨黑" aria-label="石墨黑"></button>
+    <button class="blue" title="海盐蓝" aria-label="海盐蓝"></button>
+    <button class="pink" title="樱花粉" aria-label="樱花粉"></button>
+  </div>
+  <button id="help"><i data-icon="keyboard"></i>操作指南</button>
+</footer>
+<dialog id="shelf" aria-label="音乐库">
+  <div class="heading"><h2>音乐库</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div class="tabs"><button data-tab="queue">播放列表</button><button data-tab="favs">我喜欢的</button><button data-tab="open">开放曲库</button></div>
+  <form id="finder" hidden>
+    <div class="searchBox"><i data-icon="search"></i><input id="query" type="search" maxlength="90" placeholder="输入歌名、音乐人或风格" aria-label="搜索开放曲库" required><button>搜索</button></div>
+    <div class="examples"><button type="button">summer</button><button type="button">jazz</button><button type="button">electronic</button><button type="button">piano</button></div>
+  </form>
+  <div id="results"></div>
+  <div class="shelfBottom">
+    <div id="credit" hidden>曲目来自 <a href="https://openverse.org/" target="_blank" rel="noopener">Openverse</a>，由原站提供播放。点授权标记查看许可。</div>
+    <button id="import"><i data-icon="plus"></i>导入歌曲、封面或 LRC 歌词</button>
+  </div>
+</dialog>
+<dialog id="manual" aria-label="操作指南">
+  <div class="heading"><h2>操作指南</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <dl>
+    <div><dt>播放 / 暂停</dt><dd>底部按键 <kbd>空格</kbd></dd></div>
+    <div><dt>上一首 / 下一首</dt><dd>左右按键 <kbd>←</kbd> <kbd>→</kbd></dd></div>
+    <div><dt>音量 / 菜单选择</dt><dd>旋转点击轮 <kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+    <div><dt>切换歌词 / 确认</dt><dd>中间圆键 <kbd>Enter</kbd></dd></div>
+    <div><dt>打开菜单 / 返回</dt><dd>MENU <kbd>Esc</kbd></dd></div>
+  </dl>
+  <p>按 MENU 进入电台、录音机、声音地图、体感控制和电子宠物。左右键切换频道或录音，按中键执行当前操作。</p>
+  <p>点击封面可放大，拖动进度条可快进。进入歌词页，点任意带时间的歌词即可跳到那一句。</p>
+  <p>拖入歌曲和同名的 .lrc、.jpg 或 .png 文件即可配对。单独导入歌词或图片会应用到当前曲目。本地文件只在本次页面中使用。</p>
+  <p>开放曲库由 Openverse 提供，在线曲目会尝试从 LRCLIB 匹配歌词。曲目来源与授权可在音乐库中查看。</p>
+</dialog>
+<dialog id="zoom" aria-label="专辑封面"><button class="close" aria-label="返回"><img alt=""></button></dialog>
+<div id="notice" role="status" hidden></div>
+<div id="drop" hidden>放开以导入歌曲、封面或歌词</div>
+<input type="file" id="files" multiple accept="audio/*,.mp3,.m4a,.flac,.ogg,.lrc,.jpg,.jpeg,.png,.webp" hidden>
+<audio id="sound" preload="metadata"></audio>
+</body>
+</html>

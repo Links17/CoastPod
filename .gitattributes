@@ -1,0 +1,7 @@
+*.bin binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.c text eol=lf
+*.S text eol=lf
+*.py text eol=lf

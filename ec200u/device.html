@@ -1,0 +1,13 @@
+<button id="device" class="glass" type="button"><span id="lamp"></span><span id="conn">连接 EC200U</span></button>
+<dialog id="board" aria-label="EC200U 连接">
+  <div class="heading"><h2>连接 EC200U</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p id="details">连接 J401，给模组开机。声音从开发板 J402 输出。</p>
+  <div id="methods">
+    <button class="method" id="useUSB"><strong>USB 直连 · Mac 推荐</strong><small>连接 J401，选择 Android 或 EC200U。通过 WebUSB 使用 AT 模式。无需选择串口。</small></button>
+    <button class="method" id="useAT"><strong>AT 串口</strong><small>选 Quectel USB AT Port。首次播放会将 MP3 暂存至模组 UFS。停止后从头播放，断开时清理本次缓存。</small></button>
+    <button class="method" id="useQP"><strong>QuecPython 固件</strong><small>先在板上运行 coastpod.run()，再选 USB CDC 口。支持 USB 串流、电台、录音、定位和体感。</small></button>
+  </div>
+  <div id="boardInfo" role="status"></div>
+  <button id="leave" class="method" hidden>退出板端程序并返回 REPL</button>
+  <button id="unplug" hidden>停止并断开连接</button>
+</dialog>
